@@ -1,0 +1,158 @@
+[
+  {
+    "id": "persona_01",
+    "name": "Priya S.",
+    "archetype": "Student Binge Watcher",
+    "age": 21,
+    "location": "Delhi, India",
+    "occupation": "Full-time student",
+    "device_primary": "Mobile (Android)",
+    "device_secondary": "Laptop",
+    "plan": "Standard with Ads (shared account)",
+    "sessions_per_week": 6,
+    "avg_session_length_min": 150,
+    "top_genres": ["K-Drama", "Thriller", "Anime", "Romance"],
+    "goals": [
+      "Escape from academic stress",
+      "Binge complete seasons in one sitting",
+      "Discover trending content before friends do"
+    ],
+    "frustrations": [
+      "Decision fatigue from too many choices",
+      "Algorithm polluted by family members' watch history",
+      "Poor search when looking for specific vibes",
+      "Autoplay audio while browsing"
+    ],
+    "subscription_sensitivity": "very_high",
+    "subscription_sensitivity_note": "Would consider cancelling over a $2 price increase",
+    "pain_points": [
+      "Cold-start recommendations on shared profile",
+      "No mood-based filter",
+      "Difficult to find similar content after finishing a series"
+    ],
+    "feature_priorities": {
+      "mood_recommendations": "critical",
+      "smart_search": "critical",
+      "shared_household": "critical",
+      "content_summarization": "nice_to_have",
+      "time_aware_recs": "moderate"
+    }
+  },
+  {
+    "id": "persona_02",
+    "name": "Marcus T.",
+    "archetype": "Working Professional",
+    "age": 34,
+    "location": "New York, USA",
+    "occupation": "Senior Manager, Tech",
+    "device_primary": "Smart TV (Samsung)",
+    "device_secondary": "iPhone (commute)",
+    "plan": "Premium",
+    "sessions_per_week": 3.5,
+    "avg_session_length_min": 70,
+    "top_genres": ["Documentaries", "Crime Drama", "Political Thriller", "Historical"],
+    "goals": [
+      "Quality wind-down time after work",
+      "Watch with partner without fighting over the remote",
+      "Finish series before spoilers hit social media"
+    ],
+    "frustrations": [
+      "Content droughts between seasons",
+      "Repetitive recommendations after finishing a show",
+      "Watch progress not syncing reliably between phone and TV",
+      "Partner's viewing history bleeding into his recommendations"
+    ],
+    "subscription_sensitivity": "low",
+    "subscription_sensitivity_note": "Pays for convenience; unlikely to cancel over price",
+    "pain_points": [
+      "No cross-device watch progress sync",
+      "Recommendation algorithm doesn't separate his taste from partner's",
+      "No easy way to find 'one episode tonight' length content quickly"
+    ],
+    "feature_priorities": {
+      "mood_recommendations": "nice_to_have",
+      "smart_search": "nice_to_have",
+      "shared_household": "moderate",
+      "content_summarization": "critical",
+      "time_aware_recs": "critical"
+    }
+  },
+  {
+    "id": "persona_03",
+    "name": "The Rodriguezes",
+    "archetype": "Family Household",
+    "age_range": "8-45",
+    "location": "Chicago, USA",
+    "occupation": "Mixed household (2 adults, 2 kids)",
+    "device_primary": "Smart TV (LG)",
+    "device_secondary": "iPad (kids)",
+    "plan": "Premium (4 profiles)",
+    "sessions_per_week": 7,
+    "avg_session_length_min": 90,
+    "top_genres": ["Kids Animated", "Family Comedy", "Adult Drama", "Reality TV"],
+    "goals": [
+      "Find content the whole family can watch together",
+      "Keep kids entertained safely without constant supervision",
+      "Have adult content separated from kids profiles clearly"
+    ],
+    "frustrations": [
+      "Kids content bleeds into adult recommendation rows",
+      "Parental controls are buried and hard to configure",
+      "No time limit feature for kids profiles",
+      "Kids keep watching the same 3 shows on repeat"
+    ],
+    "subscription_sensitivity": "moderate",
+    "subscription_sensitivity_note": "Would evaluate Disney+ if it better covered kids needs",
+    "pain_points": [
+      "No family mode or supervised viewing dashboard",
+      "Can't easily set daily time limits from main UI",
+      "Kids profile recommendations don't refresh enough"
+    ],
+    "feature_priorities": {
+      "mood_recommendations": "moderate",
+      "smart_search": "moderate",
+      "shared_household": "critical",
+      "content_summarization": "moderate",
+      "parental_controls": "critical"
+    }
+  },
+  {
+    "id": "persona_04",
+    "name": "Arjun K.",
+    "archetype": "Casual Mobile Viewer",
+    "age": 27,
+    "location": "Mumbai, India",
+    "occupation": "Freelance Designer",
+    "device_primary": "Smartphone (iPhone)",
+    "device_secondary": null,
+    "plan": "Standard with Ads",
+    "sessions_per_week": 2.5,
+    "avg_session_length_min": 30,
+    "top_genres": ["Short-form Comedy", "Reality TV", "Web Series", "Stand-up"],
+    "goals": [
+      "Fill idle time during commute or lunch",
+      "Something light that doesn't require full attention",
+      "Catch trending content to stay in the conversation"
+    ],
+    "frustrations": [
+      "Autoplay audio starts when browsing in public",
+      "Ads feel too frequent and poorly targeted on mobile",
+      "No way to filter for short episodes or films under 30 min",
+      "Too much pressure to commit to long series"
+    ],
+    "subscription_sensitivity": "extreme",
+    "subscription_sensitivity_note": "Actively compares with free YouTube and Hotstar; will cancel at first opportunity",
+    "pain_points": [
+      "No short-content discovery filter",
+      "Ad load on mobile feels higher than on TV",
+      "Recommendation rows don't account for session length (30 min vs 2 hrs)"
+    ],
+    "feature_priorities": {
+      "mood_recommendations": "critical",
+      "smart_search": "nice_to_have",
+      "shared_household": "low",
+      "content_summarization": "critical",
+      "time_aware_recs": "critical"
+    }
+  }
+]

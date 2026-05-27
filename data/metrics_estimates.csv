@@ -1,0 +1,14 @@
+metric,estimated_value,unit,source_type,notes
+Monthly Subscribers,270,million,Public earnings report,As of Q4 2024
+Annual Revenue,38.9,billion USD,Public earnings report,FY 2024 estimate
+ARPU,13.00,USD/month,Analyst estimate,Blended across all plan tiers
+Daily Hours Streamed,100,million hours,Industry estimate,Approximate platform-wide figure
+Content Library Size,6000,titles,Third-party tracker,Originals + licensed combined
+Monthly Churn Rate,2.5,percent,Analyst estimate,Range 2-3%; varies by region
+Average Time to Play,18,minutes,Industry research,Time from app open to pressing play
+Recommendation CTR,80,percent,Netflix blog / industry,Share of views originating from recommendations
+Content Completion Rate,55,percent,Analyst estimate,Average across all content types
+Search Success Rate,55,percent,Analyst estimate,Sessions where user selects a result
+Monthly Active Users,240,million,Analyst estimate,Subscribers who used app at least once
+Day-30 Retention,78,percent,Analyst estimate,Share of new subscribers still active at day 30
+Ad Tier MAU,40,million,Netflix earnings commentary,Standard with Ads tier

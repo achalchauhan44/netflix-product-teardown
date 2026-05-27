@@ -1,0 +1,911 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --red:#E50914;--red-dark:#b0060f;--red-light:#ff3a47;
+  --bg:var(--color-background-primary);--bg2:var(--color-background-secondary);--bg3:var(--color-background-tertiary);
+  --txt:var(--color-text-primary);--txt2:var(--color-text-secondary);--txt3:var(--color-text-tertiary);
+  --bdr:var(--color-border-tertiary);--bdr2:var(--color-border-secondary);
+}
+body{font-family:'DM Sans',sans-serif;color:var(--txt);background:transparent;font-size:15px;line-height:1.65}
+.hero{background:var(--red);color:#fff;padding:3rem 2.5rem 2.5rem;border-radius:var(--border-radius-lg);margin-bottom:2rem;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;right:-60px;top:-60px;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,0.06)}
+.hero::after{content:'';position:absolute;left:40%;bottom:-80px;width:200px;height:200px;border-radius:50%;background:rgba(0,0,0,0.12)}
+.hero-eyebrow{font-size:11px;letter-spacing:0.12em;text-transform:uppercase;opacity:0.75;margin-bottom:0.75rem;font-weight:500}
+.hero-title{font-family:'DM Serif Display',serif;font-size:2.4rem;line-height:1.15;margin-bottom:1rem;position:relative;z-index:1}
+.hero-sub{font-size:14px;opacity:0.85;max-width:520px;line-height:1.6;position:relative;z-index:1}
+.hero-meta{display:flex;gap:2rem;margin-top:1.75rem;position:relative;z-index:1}
+.hero-meta-item{font-size:12px;opacity:0.7}
+.hero-meta-item strong{display:block;font-size:16px;font-weight:600;opacity:1;margin-bottom:2px}
+
+nav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:2rem}
+.nav-btn{font-size:12px;padding:6px 14px;border:0.5px solid var(--bdr2);border-radius:20px;background:var(--bg);color:var(--txt2);cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.15s}
+.nav-btn:hover,.nav-btn.active{background:var(--red);color:#fff;border-color:var(--red)}
+
+.section{display:none;animation:fadeUp 0.25s ease}
+.section.visible{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+h2{font-family:'DM Serif Display',serif;font-size:1.6rem;margin-bottom:1.25rem;color:var(--txt)}
+h3{font-size:1rem;font-weight:600;margin-bottom:0.6rem;color:var(--txt)}
+h4{font-size:0.85rem;font-weight:600;margin-bottom:0.4rem;color:var(--txt2);text-transform:uppercase;letter-spacing:0.06em}
+p{margin-bottom:0.85rem;color:var(--txt2);font-size:14px}
+
+.card{background:var(--bg);border:0.5px solid var(--bdr);border-radius:var(--border-radius-lg);padding:1.25rem 1.5rem;margin-bottom:1rem}
+.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:1.25rem}
+.metric-card{background:var(--bg2);border-radius:var(--border-radius-md);padding:1rem 1.25rem}
+.metric-card .label{font-size:12px;color:var(--txt3);margin-bottom:4px;font-weight:500}
+.metric-card .value{font-size:1.4rem;font-weight:600;color:var(--txt)}
+.metric-card .delta{font-size:12px;color:#1D9E75;margin-top:2px}
+
+table{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:1.25rem}
+th{background:var(--bg2);color:var(--txt2);font-weight:500;text-align:left;padding:8px 12px;border-bottom:1px solid var(--bdr2);font-size:12px;text-transform:uppercase;letter-spacing:0.05em}
+td{padding:8px 12px;border-bottom:0.5px solid var(--bdr);color:var(--txt2);vertical-align:top}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:var(--bg2)}
+.tag{display:inline-block;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:500;margin:1px}
+.tag-red{background:#FAECE7;color:#993C1D}.tag-green{background:#EAF3DE;color:#3B6D11}.tag-blue{background:#E6F1FB;color:#185FA5}.tag-amber{background:#FAEEDA;color:#854F0B}.tag-gray{background:var(--bg2);color:var(--txt2)}
+@media(prefers-color-scheme:dark){
+  .tag-red{background:#4A1B0C;color:#F0997B}.tag-green{background:#173404;color:#97C459}.tag-blue{background:#042C53;color:#85B7EB}.tag-amber{background:#412402;color:#EF9F27}
+}
+
+.swot{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:1.25rem}
+.swot-box{border-radius:var(--border-radius-md);padding:1rem 1.25rem}
+.swot-s{background:#E6F1FB;border:0.5px solid #85B7EB}.swot-w{background:#FAEEDA;border:0.5px solid #EF9F27}.swot-o{background:#EAF3DE;border:0.5px solid #97C459}.swot-t{background:#FAECE7;border:0.5px solid #F0997B}
+@media(prefers-color-scheme:dark){
+  .swot-s{background:#042C53;border-color:#185FA5}.swot-w{background:#412402;border-color:#BA7517}.swot-o{background:#173404;border-color:#639922}.swot-t{background:#4A1B0C;border-color:#D85A30}
+}
+.swot-title{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.5rem}
+.swot-s .swot-title{color:#185FA5}.swot-w .swot-title{color:#854F0B}.swot-o .swot-title{color:#3B6D11}.swot-t .swot-title{color:#993C1D}
+.swot-list{list-style:none;font-size:13px;color:var(--txt2)}
+.swot-list li{padding:2px 0;padding-left:12px;position:relative}
+.swot-list li::before{content:'·';position:absolute;left:0;font-weight:700}
+
+.persona-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:1.25rem}
+.persona{border-radius:var(--border-radius-lg);padding:1.25rem;border:0.5px solid var(--bdr)}
+.persona-avatar{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:0.75rem}
+.persona-name{font-weight:600;font-size:14px;margin-bottom:2px}
+.persona-role{font-size:12px;color:var(--txt3);margin-bottom:0.75rem}
+.persona-row{display:flex;justify-content:space-between;font-size:12px;padding:4px 0;border-bottom:0.5px solid var(--bdr)}
+.persona-row:last-child{border-bottom:none}
+.persona-row .k{color:var(--txt3)}.persona-row .v{color:var(--txt);font-weight:500;text-align:right;max-width:60%}
+
+.journey{margin-bottom:1.5rem}
+.journey-steps{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin:1rem 0}
+.j-step{border:0.5px solid var(--bdr);border-right:none;padding:10px 8px;font-size:12px;background:var(--bg)}
+.j-step:last-child{border-right:0.5px solid var(--bdr)}
+.j-step .j-label{font-weight:600;font-size:11px;color:var(--txt);margin-bottom:4px;text-transform:uppercase;letter-spacing:0.05em}
+.j-step .j-emotion{font-size:20px;margin-bottom:4px}
+.j-step .j-text{font-size:11px;color:var(--txt2);line-height:1.4}
+.j-row-label{font-size:11px;color:var(--txt3);font-weight:500;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.06em}
+
+.rice-bar-wrap{margin-bottom:8px}
+.rice-label{font-size:12px;color:var(--txt2);margin-bottom:3px;display:flex;justify-content:space-between}
+.rice-bar{height:6px;background:var(--bg2);border-radius:3px;overflow:hidden}
+.rice-fill{height:100%;border-radius:3px;background:var(--red)}
+
+.feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin-bottom:1.25rem}
+.feature-card{border:0.5px solid var(--bdr);border-radius:var(--border-radius-lg);padding:1.25rem;background:var(--bg)}
+.feature-card.featured{border:1.5px solid var(--red)}
+.feature-num{font-size:11px;font-weight:600;color:var(--red);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:0.4rem}
+.feature-title{font-size:14px;font-weight:600;margin-bottom:0.5rem;color:var(--txt)}
+.feature-desc{font-size:12px;color:var(--txt2);line-height:1.55;margin-bottom:0.75rem}
+.feature-meta{display:flex;flex-wrap:wrap;gap:4px}
+
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-bottom:1.5rem}
+.kpi-card{background:var(--bg);border:0.5px solid var(--bdr);border-radius:var(--border-radius-lg);padding:1rem}
+.kpi-name{font-size:11px;font-weight:600;color:var(--txt3);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:4px}
+.kpi-value{font-size:1.3rem;font-weight:600;color:var(--txt);margin-bottom:4px}
+.kpi-why{font-size:11px;color:var(--txt3);line-height:1.45}
+
+.bar-chart-wrap{margin:1.25rem 0}
+.bc-row{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.bc-label{font-size:12px;color:var(--txt2);width:140px;flex-shrink:0;text-align:right}
+.bc-bar-bg{flex:1;height:20px;background:var(--bg2);border-radius:3px;overflow:hidden}
+.bc-bar-fill{height:100%;border-radius:3px;transition:width 0.5s ease;display:flex;align-items:center;justify-content:flex-end;padding-right:6px}
+.bc-val{font-size:11px;font-weight:600;color:#fff}
+
+.roadmap{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:1rem 0}
+.rm-phase{border-radius:var(--border-radius-md);padding:1rem}
+.rm-q{background:#FAECE7;border:0.5px solid #F0997B}
+.rm-h{background:#FAEEDA;border:0.5px solid #EF9F27}
+.rm-y{background:#EAF3DE;border:0.5px solid #97C459}
+@media(prefers-color-scheme:dark){
+  .rm-q{background:#4A1B0C;border-color:#D85A30}.rm-h{background:#412402;border-color:#BA7517}.rm-y{background:#173404;border-color:#639922}
+}
+.rm-phase h4{margin-bottom:0.6rem;font-size:12px}
+.rm-q h4{color:#993C1D}.rm-h h4{color:#854F0B}.rm-y h4{color:#3B6D11}
+.rm-list{font-size:12px;color:var(--txt2);list-style:none}
+.rm-list li{padding:3px 0;padding-left:12px;position:relative}
+.rm-list li::before{content:'→';position:absolute;left:0;font-weight:700;font-size:10px;top:3px}
+
+.divider{border:none;border-top:0.5px solid var(--bdr);margin:1.5rem 0}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.pill{display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:500;background:var(--bg2);color:var(--txt2);margin:2px}
+.pill-red{background:#FAECE7;color:#993C1D}
+@media(prefers-color-scheme:dark){.pill-red{background:#4A1B0C;color:#F0997B}}
+
+.section-intro{font-size:14px;color:var(--txt2);margin-bottom:1.25rem;line-height:1.65;padding:1rem 1.25rem;background:var(--bg2);border-radius:var(--border-radius-md);border-left:3px solid var(--red)}
+
+.priority-matrix{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:6px;height:220px;margin:1rem 0}
+.pm-cell{border-radius:var(--border-radius-md);padding:0.75rem;font-size:12px;border:0.5px solid var(--bdr)}
+.pm-cell h4{font-size:11px;margin-bottom:6px}
+.pm-cell ul{font-size:11px;color:var(--txt2);list-style:none}
+.pm-cell ul li{padding:1px 0}
+.pm-tl{background:#FAECE7;border-color:#F0997B}.pm-tr{background:#EAF3DE;border-color:#97C459}.pm-bl{background:var(--bg2)}.pm-br{background:#FAEEDA;border-color:#EF9F27}
+@media(prefers-color-scheme:dark){
+  .pm-tl{background:#4A1B0C;border-color:#D85A30}.pm-tr{background:#173404;border-color:#639922}.pm-br{background:#412402;border-color:#BA7517}
+}
+</style>
+
+<h2 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">Netflix Product Teardown — Full Case Study</h2>
+
+<div class="hero">
+  <div class="hero-eyebrow">Product Management Portfolio · Case Study</div>
+  <div class="hero-title">Netflix Product Teardown</div>
+  <div class="hero-sub">A comprehensive consumer streaming product analysis covering UX, competitive landscape, user personas, KPIs, feature proposals, and strategic roadmap — portfolio-ready.</div>
+  <div class="hero-meta">
+    <div class="hero-meta-item"><strong>14</strong>Sections</div>
+    <div class="hero-meta-item"><strong>6+</strong>Feature Proposals</div>
+    <div class="hero-meta-item"><strong>4</strong>Personas</div>
+    <div class="hero-meta-item"><strong>~270M</strong>Global Subscribers</div>
+  </div>
+</div>
+
+<nav id="nav">
+  <button class="nav-btn active" onclick="show('s1',this)">Executive Summary</button>
+  <button class="nav-btn" onclick="show('s2',this)">Product Overview</button>
+  <button class="nav-btn" onclick="show('s3',this)">Competitor Analysis</button>
+  <button class="nav-btn" onclick="show('s4',this)">User Personas</button>
+  <button class="nav-btn" onclick="show('s5',this)">Journey Maps</button>
+  <button class="nav-btn" onclick="show('s6',this)">Touchpoints</button>
+  <button class="nav-btn" onclick="show('s7',this)">UX/UI Analysis</button>
+  <button class="nav-btn" onclick="show('s8',this)">Data & Metrics</button>
+  <button class="nav-btn" onclick="show('s9',this)">Problem Identification</button>
+  <button class="nav-btn" onclick="show('s10',this)">Feature Proposals</button>
+  <button class="nav-btn" onclick="show('s11',this)">Prioritization</button>
+  <button class="nav-btn" onclick="show('s12',this)">Monetization</button>
+  <button class="nav-btn" onclick="show('s13',this)">Roadmap</button>
+  <button class="nav-btn" onclick="show('s14',this)">Conclusion</button>
+</nav>
+
+<!-- SECTION 1: EXECUTIVE SUMMARY -->
+<div class="section visible" id="s1">
+  <h2>1 · Executive Summary</h2>
+  <div class="section-intro">Netflix is the world's leading subscription video-on-demand (SVOD) platform, operating in 190+ countries. Founded in 1997 as a DVD rental service, it pivoted to streaming in 2007 and original content production in 2013, fundamentally reshaping the entertainment industry.</div>
+
+  <div class="card-grid">
+    <div class="metric-card"><div class="label">Subscribers (2024)</div><div class="value">~270M</div><div class="delta">+9% YoY</div></div>
+    <div class="metric-card"><div class="label">Annual Revenue</div><div class="value">$38.9B</div><div class="delta">FY 2024 est.</div></div>
+    <div class="metric-card"><div class="label">Countries Active</div><div class="value">190+</div></div>
+    <div class="metric-card"><div class="label">Avg. Rev / User</div><div class="value">~$13</div><div class="delta">per month</div></div>
+    <div class="metric-card"><div class="label">Daily Hours Streamed</div><div class="value">~100M+</div></div>
+    <div class="metric-card"><div class="label">Titles in Library</div><div class="value">~6,000</div></div>
+  </div>
+
+  <h3>Business Model</h3>
+  <p>Netflix operates a <strong>freemium-to-subscription</strong> model with tiered pricing. Revenue streams include Standard w/ Ads, Standard, and Premium plans. Since 2022, a growing <strong>ad-supported tier</strong> (AVOD) adds inventory-based revenue alongside SVOD subscriptions. Content investment (~$17B/year) is the primary cost lever and competitive moat.</p>
+
+  <h3>Core Value Proposition</h3>
+  <div class="two-col">
+    <div class="card">
+      <h4>For Users</h4>
+      <ul class="swot-list">
+        <li>Unlimited, on-demand entertainment — any device, anytime</li>
+        <li>Personalized recommendations powered by ML</li>
+        <li>Award-winning original content unavailable elsewhere</li>
+        <li>No ads on premium tiers; offline downloads</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>For the Business</h4>
+      <ul class="swot-list">
+        <li>Predictable recurring subscription revenue</li>
+        <li>Global content licensing + owned IP portfolio</li>
+        <li>Massive proprietary behavioral data for recommendation loops</li>
+        <li>Password-sharing enforcement driving new subscriber acquisition</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>SWOT Analysis</h3>
+  <div class="swot">
+    <div class="swot-box swot-s">
+      <div class="swot-title">Strengths</div>
+      <ul class="swot-list">
+        <li>Global brand recognition & trust</li>
+        <li>Deep content investment ($17B+ annually)</li>
+        <li>Best-in-class personalization algorithm</li>
+        <li>Multi-device, seamless UX ecosystem</li>
+        <li>First-mover advantage in SVOD</li>
+        <li>Password-sharing crackdown monetization</li>
+      </ul>
+    </div>
+    <div class="swot-box swot-w">
+      <div class="swot-title">Weaknesses</div>
+      <ul class="swot-list">
+        <li>Rising content costs erode margins</li>
+        <li>No live sports or news content</li>
+        <li>Recommendation echo chambers</li>
+        <li>Subscriber churn from content droughts</li>
+        <li>Shared account personalization is weak</li>
+        <li>Search is poor for intent-based queries</li>
+      </ul>
+    </div>
+    <div class="swot-box swot-o">
+      <div class="swot-title">Opportunities</div>
+      <ul class="swot-list">
+        <li>Gaming expansion (Netflix Games)</li>
+        <li>AI-driven hyper-personalization</li>
+        <li>Live events & sports rights</li>
+        <li>Ad-tier revenue growth in emerging markets</li>
+        <li>Interactive content (Bandersnatch model)</li>
+        <li>B2B licensing of recommendation tech</li>
+      </ul>
+    </div>
+    <div class="swot-box swot-t">
+      <div class="swot-title">Threats</div>
+      <ul class="swot-list">
+        <li>Disney+, HBO Max, Apple TV+ gaining share</li>
+        <li>Content arms race driving unsustainable spend</li>
+        <li>Market saturation in developed regions</li>
+        <li>Piracy and VPN geo-bypass</li>
+        <li>Macro economic pressure on discretionary spend</li>
+        <li>Regulatory content restrictions by country</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 2: PRODUCT OVERVIEW -->
+<div class="section" id="s2">
+  <h2>2 · Product Overview</h2>
+
+  <h3>Platform Ecosystem</h3>
+  <table>
+    <tr><th>Platform</th><th>Key Features</th><th>UX Notes</th></tr>
+    <tr><td><span class="tag tag-blue">Web</span></td><td>Full library, account management, 4K playback, keyboard shortcuts</td><td>Most feature-complete; optimized for desktop viewing sessions</td></tr>
+    <tr><td><span class="tag tag-green">Mobile iOS/Android</span></td><td>Downloads, vertical browsing, haptics, background audio</td><td>High-engagement discovery surface; 40%+ of views globally</td></tr>
+    <tr><td><span class="tag tag-amber">Smart TV</span></td><td>Dolby Atmos, 4K HDR, remote navigation, voice control</td><td>Primary "lean-back" viewing; navigation UX most constrained</td></tr>
+    <tr><td><span class="tag tag-red">Tablet</span></td><td>Download + offline, split-screen compatible</td><td>Middle ground between web and mobile; underserved segment</td></tr>
+    <tr><td><span class="tag tag-gray">Game Console</span></td><td>Controller nav, party watch integrations</td><td>Social viewing opportunity largely untapped</td></tr>
+  </table>
+
+  <h3>Subscription Plans (2024)</h3>
+  <table>
+    <tr><th>Plan</th><th>Price/mo (US)</th><th>Resolution</th><th>Screens</th><th>Downloads</th><th>Ads</th></tr>
+    <tr><td><strong>Standard w/ Ads</strong></td><td>$7.99</td><td>1080p</td><td>2</td><td>✗</td><td>✓ ~4-5 min/hr</td></tr>
+    <tr><td><strong>Standard</strong></td><td>$15.49</td><td>1080p</td><td>2</td><td>2 devices</td><td>✗</td></tr>
+    <tr><td><strong>Premium</strong></td><td>$22.99</td><td>4K HDR</td><td>4</td><td>6 devices</td><td>✗</td></tr>
+    <tr><td><span class="tag tag-green">Extra Member</span></td><td>+$7.99</td><td>Matches plan</td><td>1</td><td>Matches plan</td><td>Matches plan</td></tr>
+  </table>
+
+  <h3>Recommendation Engine</h3>
+  <p>Netflix's recommendation system drives ~80% of content watched. It combines collaborative filtering, content-based filtering, and contextual signals (time-of-day, device, viewing history completion rate). Key models include the <strong>Personalized Video Ranker (PVR)</strong>, Trending Now, and Continue Watching. Custom artwork per user increases CTR by ~20–30% according to Netflix internal research.</p>
+
+  <h3>Content Categories</h3>
+  <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:1.25rem">
+    <span class="pill pill-red">Netflix Originals</span><span class="pill">Drama</span><span class="pill">Comedy</span><span class="pill">Documentary</span><span class="pill">Thriller</span><span class="pill">Sci-Fi</span><span class="pill">Animation</span><span class="pill">Reality TV</span><span class="pill">Stand-up</span><span class="pill">K-Drama</span><span class="pill">Anime</span><span class="pill">True Crime</span><span class="pill">Kids & Family</span><span class="pill">International</span>
+  </div>
+
+  <h3>Key Features Summary</h3>
+  <div class="card-grid">
+    <div class="card"><h4>Discovery</h4><ul class="swot-list"><li>Personalized homepage rows</li><li>Auto-playing previews</li><li>Trending Now & Top 10</li><li>Continue Watching</li></ul></div>
+    <div class="card"><h4>Playback</h4><ul class="swot-list"><li>Adaptive bitrate streaming</li><li>Skip Intro / Recap buttons</li><li>Speed control (0.5x–1.5x)</li><li>Offline downloads</li></ul></div>
+    <div class="card"><h4>Personalization</h4><ul class="swot-list"><li>Multiple user profiles</li><li>Rating & feedback signals</li><li>Custom thumbnail generation</li><li>My List / Watchlist</li></ul></div>
+    <div class="card"><h4>Global</h4><ul class="swot-list"><li>190+ countries</li><li>30+ subtitle languages</li><li>Localized content libraries</li><li>Regional pricing</li></ul></div>
+  </div>
+</div>
+
+<!-- SECTION 3: COMPETITOR ANALYSIS -->
+<div class="section" id="s3">
+  <h2>3 · Market & Competitor Analysis</h2>
+
+  <h3>Competitive Comparison</h3>
+  <table>
+    <tr><th>Feature</th><th>Netflix</th><th>Disney+</th><th>Prime Video</th><th>HBO Max</th><th>Hulu</th><th>YouTube</th></tr>
+    <tr><td>Starting Price</td><td>$7.99</td><td>$7.99</td><td>$8.99</td><td>$9.99</td><td>$7.99</td><td>Free / $13.99</td></tr>
+    <tr><td>Original Content</td><td><span class="tag tag-green">Exceptional</span></td><td><span class="tag tag-green">Strong (IP)</span></td><td><span class="tag tag-blue">Good</span></td><td><span class="tag tag-green">Premium</span></td><td><span class="tag tag-blue">Moderate</span></td><td><span class="tag tag-amber">Emerging</span></td></tr>
+    <tr><td>Live TV</td><td>Limited</td><td>✗</td><td>✓ (add-on)</td><td>✗</td><td>✓ Live TV</td><td>✓ YouTube TV</td></tr>
+    <tr><td>Sports</td><td>✗</td><td>ESPN+</td><td>NFL, TNFL</td><td>✗</td><td>Local Sports</td><td>✓ Broad</td></tr>
+    <tr><td>Offline Downloads</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓ (Premium)</td></tr>
+    <tr><td>Recommendation Quality</td><td><span class="tag tag-green">Best-in-class</span></td><td><span class="tag tag-blue">Good</span></td><td><span class="tag tag-blue">Good</span></td><td><span class="tag tag-amber">Average</span></td><td><span class="tag tag-amber">Average</span></td><td><span class="tag tag-green">Strong</span></td></tr>
+    <tr><td>Sim. Screens (max)</td><td>4</td><td>4</td><td>3</td><td>3</td><td>2</td><td>Unlimited</td></tr>
+    <tr><td>Library Breadth</td><td><span class="tag tag-green">Very Broad</span></td><td><span class="tag tag-blue">Franchise-deep</span></td><td><span class="tag tag-green">Broad</span></td><td><span class="tag tag-blue">Curated</span></td><td><span class="tag tag-blue">Good</span></td><td><span class="tag tag-green">Massive (UGC)</span></td></tr>
+    <tr><td>Ad-Supported Tier</td><td>✓ $7.99</td><td>✓ $7.99</td><td>Default free tier</td><td>✓ $9.99</td><td>✓ $7.99</td><td>✓ Free</td></tr>
+  </table>
+
+  <h3>Key Differentiation Factors</h3>
+  <div class="two-col">
+    <div class="card">
+      <h4>Netflix's Advantages vs. Competitors</h4>
+      <ul class="swot-list">
+        <li><strong>vs. Disney+:</strong> Broader genre diversity, adult content, global IP</li>
+        <li><strong>vs. Prime Video:</strong> Focused UX, no marketplace distractions, superior personalization</li>
+        <li><strong>vs. HBO Max:</strong> Scale, pricing tiers, more volume</li>
+        <li><strong>vs. Hulu:</strong> No live TV dependency, stronger international originals</li>
+        <li><strong>vs. YouTube:</strong> Curated, ad-free premium experience; higher production values</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Where Competitors Win</h4>
+      <ul class="swot-list">
+        <li>Disney+ wins on beloved IP (Marvel, Star Wars, Pixar)</li>
+        <li>Prime Video benefits from Amazon ecosystem bundling</li>
+        <li>HBO Max wins on prestige/quality signal per title</li>
+        <li>YouTube wins on free access, creator diversity, live</li>
+        <li>Hulu wins on next-day TV episodes and live content</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Retention Strategies Comparison</h3>
+  <table>
+    <tr><th>Strategy</th><th>Netflix</th><th>Disney+</th><th>Prime Video</th></tr>
+    <tr><td>Content Drops (weekly vs binge)</td><td>Mostly binge-release</td><td>Weekly episodes</td><td>Mix of both</td></tr>
+    <tr><td>Exclusive Originals</td><td>High volume, varied</td><td>Franchise-driven</td><td>Award-focused</td></tr>
+    <tr><td>Gaming/Extras</td><td>Netflix Games (mobile)</td><td>Disney parks tie-in</td><td>Prime bundle benefits</td></tr>
+    <tr><td>Notification Strategy</td><td>Email, in-app</td><td>Email, push</td><td>Integrated with Amazon</td></tr>
+    <tr><td>Price Anchoring</td><td>Ad tier as entry</td><td>Bundle w/ Hulu/ESPN</td><td>Prime ecosystem lock-in</td></tr>
+  </table>
+</div>
+
+<!-- SECTION 4: PERSONAS -->
+<div class="section" id="s4">
+  <h2>4 · User Persona Analysis</h2>
+  <div class="section-intro">Four representative archetypes drawn from behavioral segmentation and usage pattern research. Each persona reflects a distinct relationship with the platform, informing feature priority and UX decisions.</div>
+
+  <div class="persona-grid">
+    <div class="persona" style="border-top:3px solid #E50914">
+      <div class="persona-avatar" style="background:#FAECE7">🎓</div>
+      <div class="persona-name">Priya S.</div>
+      <div class="persona-role">Student Binge Watcher · Age 21 · Delhi</div>
+      <div class="persona-row"><span class="k">Device</span><span class="v">Mobile-first, laptop</span></div>
+      <div class="persona-row"><span class="k">Plan</span><span class="v">Shared account</span></div>
+      <div class="persona-row"><span class="k">Sessions/week</span><span class="v">5–7 · 2–4 hrs each</span></div>
+      <div class="persona-row"><span class="k">Top genres</span><span class="v">K-Drama, Thriller, Anime</span></div>
+      <div class="persona-row"><span class="k">Goal</span><span class="v">Escape & binge rewarding stories</span></div>
+      <div class="persona-row"><span class="k">Pain points</span><span class="v">Decision fatigue, poor search, interrupted playback</span></div>
+      <div class="persona-row"><span class="k">Sub sensitivity</span><span class="v">Very high — would churn over price hike</span></div>
+    </div>
+    <div class="persona" style="border-top:3px solid #185FA5">
+      <div class="persona-avatar" style="background:#E6F1FB">💼</div>
+      <div class="persona-name">Marcus T.</div>
+      <div class="persona-role">Working Professional · Age 34 · New York</div>
+      <div class="persona-row"><span class="k">Device</span><span class="v">Smart TV, mobile commute</span></div>
+      <div class="persona-row"><span class="k">Plan</span><span class="v">Premium (2-person household)</span></div>
+      <div class="persona-row"><span class="k">Sessions/week</span><span class="v">3–4 · 45–90 min each</span></div>
+      <div class="persona-row"><span class="k">Top genres</span><span class="v">Documentaries, Drama, Crime</span></div>
+      <div class="persona-row"><span class="k">Goal</span><span class="v">Quality time, wind-down routine</span></div>
+      <div class="persona-row"><span class="k">Pain points</span><span class="v">Content drought, repetitive recs, no progress sync</span></div>
+      <div class="persona-row"><span class="k">Sub sensitivity</span><span class="v">Low — pays for quality and convenience</span></div>
+    </div>
+    <div class="persona" style="border-top:3px solid #3B6D11">
+      <div class="persona-avatar" style="background:#EAF3DE">👨‍👩‍👧</div>
+      <div class="persona-name">The Rodriguezes</div>
+      <div class="persona-role">Family Household · Ages 8–45 · Chicago</div>
+      <div class="persona-row"><span class="k">Device</span><span class="v">Smart TV primary, tablets</span></div>
+      <div class="persona-row"><span class="k">Plan</span><span class="v">Premium (4 profiles)</span></div>
+      <div class="persona-row"><span class="k">Sessions/week</span><span class="v">Daily · 1–3 hrs</span></div>
+      <div class="persona-row"><span class="k">Top genres</span><span class="v">Kids, Family, Animated, Comedy</span></div>
+      <div class="persona-row"><span class="k">Goal</span><span class="v">Safe, appropriate, enjoyable family time</span></div>
+      <div class="persona-row"><span class="k">Pain points</span><span class="v">Kids content mixed with adult; poor parental controls UI</span></div>
+      <div class="persona-row"><span class="k">Sub sensitivity</span><span class="v">Moderate — would downgrade if Disney+ covers needs</span></div>
+    </div>
+    <div class="persona" style="border-top:3px solid #854F0B">
+      <div class="persona-avatar" style="background:#FAEEDA">📱</div>
+      <div class="persona-name">Arjun K.</div>
+      <div class="persona-role">Casual/Mobile Viewer · Age 27 · Mumbai</div>
+      <div class="persona-row"><span class="k">Device</span><span class="v">Smartphone only</span></div>
+      <div class="persona-row"><span class="k">Plan</span><span class="v">Standard w/ Ads</span></div>
+      <div class="persona-row"><span class="k">Sessions/week</span><span class="v">2–3 · 20–40 min each</span></div>
+      <div class="persona-row"><span class="k">Top genres</span><span class="v">Short-form, Comedy, Reality</span></div>
+      <div class="persona-row"><span class="k">Goal</span><span class="v">Quick entertainment, fill idle time</span></div>
+      <div class="persona-row"><span class="k">Pain points</span><span class="v">Auto-play disrupts casual browsing, ads feel intrusive</span></div>
+      <div class="persona-row"><span class="k">Sub sensitivity</span><span class="v">Extreme — actively compares vs free YouTube/Hotstar</span></div>
+    </div>
+  </div>
+
+  <h3>Persona × Feature Needs Matrix</h3>
+  <table>
+    <tr><th>Feature Need</th><th>Priya (Student)</th><th>Marcus (Pro)</th><th>Rodriguezes (Family)</th><th>Arjun (Casual)</th></tr>
+    <tr><td>Mood-based recommendations</td><td><span class="tag tag-green">Critical</span></td><td><span class="tag tag-blue">Nice to have</span></td><td><span class="tag tag-amber">Moderate</span></td><td><span class="tag tag-green">Critical</span></td></tr>
+    <tr><td>Better search (intent-based)</td><td><span class="tag tag-green">Critical</span></td><td><span class="tag tag-blue">Nice to have</span></td><td><span class="tag tag-amber">Moderate</span></td><td><span class="tag tag-blue">Nice to have</span></td></tr>
+    <tr><td>Shared household profiles</td><td><span class="tag tag-green">Critical</span></td><td><span class="tag tag-amber">Moderate</span></td><td><span class="tag tag-green">Critical</span></td><td><span class="tag tag-gray">Low</span></td></tr>
+    <tr><td>Content summarization (AI)</td><td><span class="tag tag-blue">Nice to have</span></td><td><span class="tag tag-green">Critical</span></td><td><span class="tag tag-amber">Moderate</span></td><td><span class="tag tag-green">Critical</span></td></tr>
+    <tr><td>Time-based recommendations</td><td><span class="tag tag-amber">Moderate</span></td><td><span class="tag tag-green">Critical</span></td><td><span class="tag tag-amber">Moderate</span></td><td><span class="tag tag-green">Critical</span></td></tr>
+    <tr><td>Parental controls (improved)</td><td><span class="tag tag-gray">Low</span></td><td><span class="tag tag-gray">Low</span></td><td><span class="tag tag-green">Critical</span></td><td><span class="tag tag-gray">Low</span></td></tr>
+  </table>
+</div>
+
+<!-- SECTION 5: JOURNEY MAPS -->
+<div class="section" id="s5">
+  <h2>5 · Customer Journey Mapping</h2>
+
+  <div class="journey">
+    <h3>Journey 1 — Onboarding</h3>
+    <p style="font-size:13px;color:var(--txt3)">New user, first 10 minutes on platform.</p>
+    <div class="journey-steps">
+      <div class="j-step"><div class="j-label">Awareness</div><div class="j-emotion">🤔</div><div class="j-text">Hears about Netflix; free trial expectation (now removed)</div></div>
+      <div class="j-step"><div class="j-label">Signup</div><div class="j-emotion">😐</div><div class="j-text">4-step signup with email, plan, payment — friction point</div></div>
+      <div class="j-step"><div class="j-label">Preferences</div><div class="j-emotion">😕</div><div class="j-text">Minimal genre setup; feels shallow; misses taste signals</div></div>
+      <div class="j-step"><div class="j-label">First Browse</div><div class="j-emotion">😮</div><div class="j-text">Overwhelmed by rows of content; algorithm cold-start</div></div>
+      <div class="j-step"><div class="j-label">First Play</div><div class="j-emotion">😊</div><div class="j-text">If they find something, high satisfaction; if not, immediate doubt</div></div>
+    </div>
+    <div class="card" style="font-size:13px">
+      <strong>Key UX Gaps:</strong> Preference onboarding collects only 3 genre picks — insufficient for algorithm cold-start. No free trial reduces conversion. Payment required upfront creates abandonment risk. <strong>Opportunity:</strong> Deeper taste profiling onboarding (mood, viewing occasion, 5–8 title picks), delay payment commitment with 7-day preview.
+    </div>
+  </div>
+
+  <div class="journey">
+    <h3>Journey 2 — Content Discovery</h3>
+    <p style="font-size:13px;color:var(--txt3)">Returning user trying to find something to watch (the most critical daily journey).</p>
+    <div class="journey-steps">
+      <div class="j-step"><div class="j-label">Arrive</div><div class="j-emotion">😐</div><div class="j-text">Opens app, sees autoplay preview — can be jarring</div></div>
+      <div class="j-step"><div class="j-label">Browse</div><div class="j-emotion">😤</div><div class="j-text">Scrolls through 20+ rows; familiar titles dominate</div></div>
+      <div class="j-step"><div class="j-label">Search</div><div class="j-emotion">😕</div><div class="j-text">"Something funny tonight" → returns nothing useful</div></div>
+      <div class="j-step"><div class="j-label">Settle</div><div class="j-emotion">😞</div><div class="j-text">Picks a familiar rewatch out of fatigue ("Netflix paralysis")</div></div>
+      <div class="j-step"><div class="j-label">Watch / Abandon</div><div class="j-emotion">😬</div><div class="j-text">~30% abandon after 15 min; no mechanism to revisit</div></div>
+    </div>
+    <div class="card" style="font-size:13px">
+      <strong>Key Drop-offs:</strong> 18+ minute average time-to-play is a major churn signal. Users experiencing "Netflix paralysis" 3+ times/month have 2× churn rate. <strong>Opportunity:</strong> Mood-based quick filter, "Decide For Me" AI feature, intent-aware search, shorter discovery path.
+    </div>
+  </div>
+
+  <div class="journey">
+    <h3>Journey 3 — Watching Experience</h3>
+    <div class="journey-steps">
+      <div class="j-step"><div class="j-label">Start</div><div class="j-emotion">😀</div><div class="j-text">Play starts quickly; adaptive bitrate adjusts well</div></div>
+      <div class="j-step"><div class="j-label">Mid-Watch</div><div class="j-emotion">😊</div><div class="j-text">Skip Intro/Recap well-received; speed control appreciated</div></div>
+      <div class="j-step"><div class="j-label">Interruption</div><div class="j-emotion">😤</div><div class="j-text">On ads tier: unskippable mid-roll ads disrupt immersion</div></div>
+      <div class="j-step"><div class="j-label">Episode End</div><div class="j-emotion">😮</div><div class="j-text">Auto-next in 5 sec — powerful retention loop, but can annoy</div></div>
+      <div class="j-step"><div class="j-label">Post-Watch</div><div class="j-emotion">😐</div><div class="j-text">No explicit rating prompt; "thumbs" is low-signal</div></div>
+    </div>
+    <div class="card" style="font-size:13px">
+      <strong>Opportunity:</strong> Richer post-watch feedback loop (mood tag, star rating option), "watch party" native support, smart resume across devices, series recap before new season.
+    </div>
+  </div>
+
+  <div class="journey">
+    <h3>Journey 4 — Subscription & Payment</h3>
+    <div class="journey-steps">
+      <div class="j-step"><div class="j-label">Plan Choice</div><div class="j-emotion">😐</div><div class="j-text">Plan comparison page is clear but lacks personalization</div></div>
+      <div class="j-step"><div class="j-label">Payment</div><div class="j-emotion">😊</div><div class="j-text">Clean checkout; multiple payment methods available</div></div>
+      <div class="j-step"><div class="j-label">Renewal</div><div class="j-emotion">😕</div><div class="j-text">Silent auto-renewal; no reminder before charge</div></div>
+      <div class="j-step"><div class="j-label">Price Hike</div><div class="j-emotion">😡</div><div class="j-text">Email notification only; no in-app incentive to stay</div></div>
+      <div class="j-step"><div class="j-label">Cancel Flow</div><div class="j-emotion">😌</div><div class="j-text">Cancel is relatively easy (non-dark-pattern); shows resume date</div></div>
+    </div>
+    <div class="card" style="font-size:13px">
+      <strong>Opportunity:</strong> Proactive renewal reminders, value-reinforcement on cancel screen (personalized "you'd miss these"), plan downgrade offer before full cancel, loyalty benefits for long-term subscribers.
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 6: TOUCHPOINTS -->
+<div class="section" id="s6">
+  <h2>6 · Product Touchpoint Analysis</h2>
+  <table>
+    <tr><th>Touchpoint</th><th>User Expectation</th><th>Current Experience</th><th>UX Friction</th><th>Business Impact</th><th>Improvement</th></tr>
+    <tr><td><strong>Landing Page</strong></td><td>Instant understanding of value, easy signup</td><td>Strong hero, social proof, FAQ</td><td>Low — well-optimized</td><td>High: primary acquisition gate</td><td>Add personalized genre preview based on geo</td></tr>
+    <tr><td><strong>Signup Flow</strong></td><td>Fast, low-commitment trial</td><td>4-step, requires CC upfront</td><td>High — payment friction kills conversion</td><td>Critical: CAC directly affected</td><td>Delay payment to step 3; offer email-only start</td></tr>
+    <tr><td><strong>Login</strong></td><td>One-tap return access</td><td>Email/pass or profile PIN</td><td>Low on mobile (biometrics); medium on TV</td><td>Medium</td><td>Universal SSO, biometric shortcut on all apps</td></tr>
+    <tr><td><strong>Homepage Recs</strong></td><td>Personally relevant, fresh content</td><td>20+ rows with autoplay previews</td><td>High — cognitive overload, repetition</td><td>Critical: drives 80% of views</td><td>Reduce rows to 8–10 high-signal; mood filter</td></tr>
+    <tr><td><strong>Search</strong></td><td>Find content by mood, theme, actor</td><td>Keyword + genre-based only</td><td>Very high — no intent/NLP search</td><td>High: poor search increases churn</td><td>Semantic/conversational search ("something scary but not gory")</td></tr>
+    <tr><td><strong>Watchlist (My List)</strong></td><td>Organized saved content</td><td>Simple unsorted list</td><td>Medium — no priority, categorization</td><td>Medium</td><td>Auto-sort by "mood match today," allow folders</td></tr>
+    <tr><td><strong>Playback</strong></td><td>Fast start, no buffering, intuitive controls</td><td>Excellent overall</td><td>Low</td><td>High: core product moment</td><td>Chapter/scene navigation, smart subtitles</td></tr>
+    <tr><td><strong>Notifications</strong></td><td>Relevant alerts for new seasons, not spam</td><td>Email + push; frequency often excessive</td><td>Medium — too many irrelevant alerts</td><td>Medium: unsubscribes hurt engagement</td><td>AI-curated digest; user-controlled preferences</td></tr>
+    <tr><td><strong>Subscription Mgmt</strong></td><td>Easy plan change, cost visibility</td><td>Functional but buried in settings</td><td>Medium</td><td>High: churn prevention touchpoint</td><td>Surface mid-cycle usage insights, plan value meter</td></tr>
+    <tr><td><strong>Payment Flow</strong></td><td>Transparent, no surprise charges</td><td>Auto-renewal with email notice</td><td>Medium — no proactive in-app reminder</td><td>High: involuntary churn from payment failure</td><td>7-day in-app renewal reminder, smart payment retry</td></tr>
+    <tr><td><strong>Profile Mgmt</strong></td><td>Clear separation of viewing for each user</td><td>Profile switching is visible; kids profile exists</td><td>Medium — shared household bleed</td><td>High: personalization quality driver</td><td>Taste quiz per profile, auto-detect viewer from behavior</td></tr>
+    <tr><td><strong>Downloads</strong></td><td>Easy offline access for travel</td><td>Available on Standard+ plans</td><td>Low–Medium: not discoverable enough</td><td>Medium</td><td>Proactive download suggestions before trips; Smart Downloads 2.0</td></tr>
+  </table>
+</div>
+
+<!-- SECTION 7: UX/UI ANALYSIS -->
+<div class="section" id="s7">
+  <h2>7 · UX/UI Analysis</h2>
+
+  <div class="two-col">
+    <div>
+      <h3>Good UX Decisions ✓</h3>
+      <div class="card">
+        <ul class="swot-list" style="font-size:13px">
+          <li><strong>Auto-playing previews</strong> — reduces decision friction by showing vs. describing</li>
+          <li><strong>Skip Intro/Recap</strong> — respects user time; extremely well-received</li>
+          <li><strong>Continue Watching row</strong> — strong re-engagement anchor</li>
+          <li><strong>Profile switching</strong> — visible, fast, low-friction</li>
+          <li><strong>Adaptive bitrate</strong> — seamless quality shifts, rarely noticed</li>
+          <li><strong>Download UI</strong> — one-tap download; progress visible</li>
+          <li><strong>Dark UI</strong> — reduces eye strain for evening viewing contexts</li>
+          <li><strong>TV navigation</strong> — D-pad optimized; consistent across platforms</li>
+          <li><strong>Custom thumbnails per user</strong> — high CTR improvement via ML</li>
+        </ul>
+      </div>
+    </div>
+    <div>
+      <h3>Poor UX Decisions ✗</h3>
+      <div class="card">
+        <ul class="swot-list" style="font-size:13px">
+          <li><strong>Autoplay audio in browse</strong> — disruptive, often complained about</li>
+          <li><strong>Homepage row overload</strong> — 20+ rows creates choice paralysis</li>
+          <li><strong>Binary thumbs rating</strong> — loses granular taste signal vs. 5-star</li>
+          <li><strong>Search: no natural language</strong> — can't search "sad movie with a twist"</li>
+          <li><strong>Top 10 rows</strong> — creates herd mentality; penalizes niche/global content</li>
+          <li><strong>No watch party (native)</strong> — social viewing left to 3rd-party extensions</li>
+          <li><strong>My List — unsorted</strong> — becomes a "content graveyard"</li>
+          <li><strong>Shared account blind spots</strong> — algorithm confused by multiple viewers on one profile</li>
+          <li><strong>Notification relevance</strong> — alerts for content user has already seen</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+  <h3>Platform-Specific UX Notes</h3>
+  <table>
+    <tr><th>Dimension</th><th>Mobile</th><th>Desktop/Web</th><th>Smart TV</th></tr>
+    <tr><td>Navigation</td><td>Bottom tab bar; swipe gestures</td><td>Top nav; keyboard shortcuts</td><td>D-pad; back button dependency</td></tr>
+    <tr><td>Discovery</td><td>Vertical scroll; portrait cards</td><td>Horizontal rows; hover previews</td><td>Large thumbnails; fewer visible items</td></tr>
+    <tr><td>Playback controls</td><td>Tap-to-show overlay</td><td>Persistent hover bar</td><td>Remote-dependent; limited speed control</td></tr>
+    <tr><td>Accessibility</td><td>Dynamic text sizing; VoiceOver</td><td>WCAG partial compliance</td><td>Varies by device; voice control limited</td></tr>
+    <tr><td>Main gap</td><td>Auto-play audio disrupts browsing</td><td>Search UX least-optimized surface</td><td>Typing is painful; voice search inconsistent</td></tr>
+  </table>
+
+  <h3>Information Architecture Issues</h3>
+  <p>Netflix's IA prioritizes algorithmic rows over taxonomic browsing. Users who want to explore by <em>genre</em>, <em>year</em>, or <em>country</em> face significant friction — the Browse menu is 2–3 taps deep on mobile. Power users have discovered hidden genre codes (e.g. /genre/8711 for "Mind-bending"), indicating an unmet demand for deeper categorical browsing that the UI suppresses in favor of personalized rows.</p>
+</div>
+
+<!-- SECTION 8: DATA & METRICS -->
+<div class="section" id="s8">
+  <h2>8 · Data & Metrics Analysis</h2>
+
+  <div class="kpi-grid">
+    <div class="kpi-card"><div class="kpi-name">Watch Time / User</div><div class="kpi-value">~2h/day</div><div class="kpi-why">Primary engagement signal; drives ad revenue on AVOD tier and justifies subscription value</div></div>
+    <div class="kpi-card"><div class="kpi-name">Recommendation CTR</div><div class="kpi-value">~80%</div><div class="kpi-why">~80% of content found via recs; thumbnail + row optimization directly improves this</div></div>
+    <div class="kpi-card"><div class="kpi-name">Monthly Churn Rate</div><div class="kpi-value">~2–3%</div><div class="kpi-why">Every 1% reduction in churn at scale = hundreds of millions in saved revenue</div></div>
+    <div class="kpi-card"><div class="kpi-name">Content Completion Rate</div><div class="kpi-value">~50–60%</div><div class="kpi-why">Low completion = poor recommendation signal + risk of perceived poor value</div></div>
+    <div class="kpi-card"><div class="kpi-name">Time-to-Play</div><div class="kpi-value">~18 min</div><div class="kpi-why">Industry benchmark target is <7 min; every minute over 10 increases abandonment probability</div></div>
+    <div class="kpi-card"><div class="kpi-name">Search Success Rate</div><div class="kpi-value">~55%</div><div class="kpi-why">~45% of searches end with no selection — major discovery gap and dissatisfaction signal</div></div>
+    <div class="kpi-card"><div class="kpi-name">MAU (est.)</div><div class="kpi-value">~240M+</div><div class="kpi-why">Proxy for platform stickiness; measures how many subscribers are actually active</div></div>
+    <div class="kpi-card"><div class="kpi-name">Trial → Paid Conv.</div><div class="kpi-value">N/A (no trial)</div><div class="kpi-why">Netflix removed free trials in 2020; conversion now depends on landing page + social proof</div></div>
+    <div class="kpi-card"><div class="kpi-name">ARPU</div><div class="kpi-value">~$13/mo</div><div class="kpi-why">Key revenue health metric; ad-tier growth may dilute ARPU but expand total addressable base</div></div>
+  </div>
+
+  <h3>Conversion Funnel (Estimated)</h3>
+  <div class="bar-chart-wrap">
+    <div class="bc-row"><div class="bc-label">Landing Page Visits</div><div class="bc-bar-bg"><div class="bc-bar-fill" style="width:100%;background:#E50914"><span class="bc-val">100%</span></div></div></div>
+    <div class="bc-row"><div class="bc-label">Signup Started</div><div class="bc-bar-bg"><div class="bc-bar-fill" style="width:38%;background:#c0060f"><span class="bc-val">38%</span></div></div></div>
+    <div class="bc-row"><div class="bc-label">Plan Selected</div><div class="bc-bar-bg"><div class="bc-bar-fill" style="width:28%;background:#993d0f"><span class="bc-val">28%</span></div></div></div>
+    <div class="bc-row"><div class="bc-label">Payment Completed</div><div class="bc-bar-bg"><div class="bc-bar-fill" style="width:22%;background:#73320d"><span class="bc-val">22%</span></div></div></div>
+    <div class="bc-row"><div class="bc-label">Active at Day 30</div><div class="bc-bar-bg"><div class="bc-bar-fill" style="width:16%;background:#4a2009"><span class="bc-val">16%</span></div></div></div>
+  </div>
+  <p style="font-size:12px;color:var(--txt3)">Estimates based on industry benchmarks and public Netflix commentary. Actual figures are proprietary.</p>
+
+  <h3>How Netflix Can Improve Key Metrics</h3>
+  <table>
+    <tr><th>Metric</th><th>Current Challenge</th><th>Improvement Lever</th></tr>
+    <tr><td>Time-to-Play</td><td>Decision fatigue from content overload</td><td>Mood filter, "Decide for Me" AI, smarter row ordering</td></tr>
+    <tr><td>Search Success Rate</td><td>Keyword-only search misses intent</td><td>NLP/semantic search, "tell me what you're in the mood for"</td></tr>
+    <tr><td>Content Completion Rate</td><td>Wrong content surfaced, mismatched expectations</td><td>AI-generated content summaries, better tone/trigger warnings metadata</td></tr>
+    <tr><td>Churn Rate</td><td>Content droughts, perceived value loss</td><td>Loyalty perks, personalized "you'd miss this" retention messaging</td></tr>
+    <tr><td>Rec CTR</td><td>Stale recommendations, echo chambers</td><td>Serendipity mode, wider exploration beyond watch history</td></tr>
+  </table>
+</div>
+
+<!-- SECTION 9: PROBLEMS -->
+<div class="section" id="s9">
+  <h2>9 · Problem Identification</h2>
+
+  <table>
+    <tr><th>Problem</th><th>Root Cause</th><th>User Impact</th><th>Business Impact</th><th>Severity</th></tr>
+    <tr>
+      <td><strong>Content Overload / Decision Fatigue</strong></td>
+      <td>Algorithm optimizes for surface-area not decisiveness; 20+ rows on homepage; no filtering by viewing occasion</td>
+      <td>~18 min avg time-to-play; 20–30% open app and close without watching anything</td>
+      <td>Higher churn probability; reduced daily active time; brand perception as "overwhelming"</td>
+      <td><span class="tag tag-red">Critical</span></td>
+    </tr>
+    <tr>
+      <td><strong>Weak Search Intent Handling</strong></td>
+      <td>Search is keyword-matching, not semantic. No NLP for mood or description-based queries</td>
+      <td>Users searching "something funny for date night" get 0 results; abandon to scroll instead</td>
+      <td>~45% search abandonment; discoverability gap for catalog long-tail; lower satisfaction scores</td>
+      <td><span class="tag tag-red">Critical</span></td>
+    </tr>
+    <tr>
+      <td><strong>Poor Personalization for Shared Accounts</strong></td>
+      <td>Single profile used by multiple viewers; algorithm gets confused; password-sharing history</td>
+      <td>Recommendations polluted by other viewers' tastes; feels impersonal</td>
+      <td>Reduced recommendation CTR; lower completion rates; household dissatisfaction</td>
+      <td><span class="tag tag-red">High</span></td>
+    </tr>
+    <tr>
+      <td><strong>Recommendation Echo Chamber</strong></td>
+      <td>Collaborative filtering over-indexes on past behavior; lacks "serendipity" mode</td>
+      <td>Users see same genres repeatedly; miss potentially loved content in adjacent genres</td>
+      <td>Reduces perceived catalog value; users underutilize 80%+ of library</td>
+      <td><span class="tag tag-amber">High</span></td>
+    </tr>
+    <tr>
+      <td><strong>Subscription Fatigue</strong></td>
+      <td>Price increases without commensurate visible value; no loyalty program; silent renewals</td>
+      <td>Users feel undervalued; comparison with competitors triggers downgrade or cancel</td>
+      <td>Churn spikes post price hike; ARPU risk; negative PR cycle</td>
+      <td><span class="tag tag-amber">High</span></td>
+    </tr>
+    <tr>
+      <td><strong>Discovery Friction for Niche/Global Content</strong></td>
+      <td>Trending/Popular rows dominate; global and niche content buried; no deep genre navigation</td>
+      <td>International shows get low discovery despite high quality (e.g. early Squid Game)</td>
+      <td>ROI on international content investment undermined; misses cultural zeitmoment opportunities</td>
+      <td><span class="tag tag-blue">Medium</span></td>
+    </tr>
+    <tr>
+      <td><strong>Lack of Social/Shared Viewing Features</strong></td>
+      <td>No native co-watch, no friend activity, no recommendations from social graph</td>
+      <td>Users coordinate via 3rd-party tools (Teleparty); lacks community feel</td>
+      <td>Misses a major retention and acquisition loop (social referral virality)</td>
+      <td><span class="tag tag-blue">Medium</span></td>
+    </tr>
+  </table>
+</div>
+
+<!-- SECTION 10: FEATURES -->
+<div class="section" id="s10">
+  <h2>10 · Feature Improvement Proposals</h2>
+
+  <div class="feature-grid">
+    <div class="feature-card featured">
+      <div class="feature-num">Feature 01 · P0</div>
+      <div class="feature-title">AI Mood-Based Recommendations</div>
+      <div class="feature-desc">A "What are you in the mood for?" quick-select UI on the homepage (visible with 1 tap). 8–10 mood tiles (e.g. "Need a laugh", "Something scary", "Inspiring story", "Easy & light") each trigger a curated, AI-filtered row. Built on existing taste graph + contextual signals (time, device).</div>
+      <div class="feature-meta">
+        <span class="tag tag-green">User Benefit: Faster decisions</span>
+        <span class="tag tag-blue">Reduces time-to-play</span>
+        <span class="tag tag-amber">Complexity: Medium</span>
+      </div>
+      <div style="margin-top:0.75rem;font-size:12px;color:var(--txt3)"><strong>Success Metrics:</strong> Time-to-play ↓ from 18→10 min; mood-filter session rate >30%; satisfaction score ↑ 8pts</div>
+    </div>
+
+    <div class="feature-card featured">
+      <div class="feature-num">Feature 02 · P0</div>
+      <div class="feature-title">Intent-Based Smart Search</div>
+      <div class="feature-desc">Replace keyword search with semantic NLP search powered by LLM. Users can type/speak "a slow-burn thriller set in Europe with a female lead" and receive accurate, filtered results. Integrates mood, genre, cast, tone, themes, and era.</div>
+      <div class="feature-meta">
+        <span class="tag tag-green">User Benefit: Find exactly what you want</span>
+        <span class="tag tag-red">Current gap: critical</span>
+        <span class="tag tag-amber">Complexity: High</span>
+      </div>
+      <div style="margin-top:0.75rem;font-size:12px;color:var(--txt3)"><strong>Success Metrics:</strong> Search success rate ↑ from 55%→78%; search-to-play rate ↑ 35%</div>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-num">Feature 03 · P1</div>
+      <div class="feature-title">Shared Household Intelligence</div>
+      <div class="feature-desc">When multiple viewers use one profile, detect behavioral switches (via ML pattern recognition) and offer quick "I'm watching now" selector that temporarily adjusts recommendations. Long-term: prompt household members to create own profiles with guided taste setup.</div>
+      <div class="feature-meta">
+        <span class="tag tag-green">User Benefit: Relevant recs for everyone</span>
+        <span class="tag tag-blue">Complexity: Medium</span>
+      </div>
+      <div style="margin-top:0.75rem;font-size:12px;color:var(--txt3)"><strong>Success Metrics:</strong> Recommendation CTR ↑ 12%; profile creation rate ↑ 25%; household satisfaction ↑</div>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-num">Feature 04 · P1</div>
+      <div class="feature-title">AI Content Summarization</div>
+      <div class="feature-desc">On any title detail page, offer a 3-sentence AI-generated summary tailored to the viewer's profile (e.g. highlighting the thriller elements for a thriller fan vs. the romantic subplot for a romance fan). Include a "Why recommended for you" explanation chip.</div>
+      <div class="feature-meta">
+        <span class="tag tag-green">User Benefit: Faster go/no-go decisions</span>
+        <span class="tag tag-blue">Complexity: Medium</span>
+      </div>
+      <div style="margin-top:0.75rem;font-size:12px;color:var(--txt3)"><strong>Success Metrics:</strong> Title page → play conversion ↑ 18%; "Why recommended" click rate as data signal</div>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-num">Feature 05 · P1</div>
+      <div class="feature-title">Time-Aware Recommendations</div>
+      <div class="feature-desc">Adjust homepage recommendations based on session context: Mon 7pm = longer drama ok; Sun noon = light comedy; 11pm = short-form / easy. Uses watch history + time signals already available. Requires no new data collection.</div>
+      <div class="feature-meta">
+        <span class="tag tag-green">User Benefit: Content always fits the moment</span>
+        <span class="tag tag-green">Complexity: Low</span>
+      </div>
+      <div style="margin-top:0.75rem;font-size:12px;color:var(--txt3)"><strong>Success Metrics:</strong> Session watch time ↑ 7%; evening retention rate ↑ 5%</div>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-num">Feature 06 · P2</div>
+      <div class="feature-title">Native Social Watch (Watch Together)</div>
+      <div class="feature-desc">Synchronized co-watching with up to 6 friends via invite link. Real-time emoji reactions, voice/text chat panel (collapsible). Available on web and mobile. Eliminates Teleparty dependency and creates powerful referral loop as non-subscribers join sessions.</div>
+      <div class="feature-meta">
+        <span class="tag tag-blue">User Benefit: Watch with friends anywhere</span>
+        <span class="tag tag-amber">Complexity: High</span>
+      </div>
+      <div style="margin-top:0.75rem;font-size:12px;color:var(--txt3)"><strong>Success Metrics:</strong> New subscriber acquisition via watch invite; session length ↑ 20% in social sessions</div>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-num">Feature 07 · P2</div>
+      <div class="feature-title">Enhanced Onboarding Taste Profile</div>
+      <div class="feature-desc">Replace 3-genre picker with a 2-minute swipe-based taste quiz: show 12 title cards (varied genre, tone, origin), ask viewing occasion preferences, mood anchors, and disliked content types. Gives algorithm a cold-start advantage and makes new users feel "seen" immediately.</div>
+      <div class="feature-meta">
+        <span class="tag tag-green">User Benefit: Relevant content from Day 1</span>
+        <span class="tag tag-blue">Complexity: Low-Medium</span>
+      </div>
+      <div style="margin-top:0.75rem;font-size:12px;color:var(--txt3)"><strong>Success Metrics:</strong> Day-7 retention ↑ 12%; first session avg watch time ↑; churn in Month 1 ↓</div>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-num">Feature 08 · P2</div>
+      <div class="feature-title">Loyalty & Subscriber Appreciation</div>
+      <div class="feature-desc">Long-term subscriber (12mo+) gets: early access to new originals, an annual "Your Netflix Year" recap, and periodic surprise perks (free extra member month, exclusive merchandise access). Anchors emotional loyalty beyond pure content value.</div>
+      <div class="feature-meta">
+        <span class="tag tag-green">User Benefit: Feel valued</span>
+        <span class="tag tag-red">Churn Prevention</span>
+        <span class="tag tag-blue">Complexity: Medium</span>
+      </div>
+      <div style="margin-top:0.75rem;font-size:12px;color:var(--txt3)"><strong>Success Metrics:</strong> Churn rate among 12mo+ subscribers ↓ 20%; NPS ↑ 10pts</div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 11: PRIORITIZATION -->
+<div class="section" id="s11">
+  <h2>11 · Product Prioritization (RICE Framework)</h2>
+
+  <div class="section-intro">RICE Score = (Reach × Impact × Confidence) / Effort. Reach = users affected per quarter (M). Impact = 0.25–3 scale. Confidence = 0–100%. Effort = person-months.</div>
+
+  <table>
+    <tr><th>Feature</th><th>Reach</th><th>Impact</th><th>Confidence</th><th>Effort (mo)</th><th>RICE Score</th><th>Priority</th></tr>
+    <tr><td>AI Mood-Based Recs</td><td>270M</td><td>2</td><td>85%</td><td>3</td><td style="font-weight:600;color:#E50914">153,000</td><td><span class="tag tag-red">P0 — Must Have</span></td></tr>
+    <tr><td>Intent-Based Smart Search</td><td>270M</td><td>2</td><td>75%</td><td>8</td><td style="font-weight:600;color:#E50914">50,625</td><td><span class="tag tag-red">P0 — Must Have</span></td></tr>
+    <tr><td>Time-Aware Recommendations</td><td>200M</td><td>1</td><td>90%</td><td>2</td><td style="font-weight:600">90,000</td><td><span class="tag tag-blue">P1 — Should Have</span></td></tr>
+    <tr><td>AI Content Summarization</td><td>150M</td><td>1.5</td><td>80%</td><td>4</td><td style="font-weight:600">45,000</td><td><span class="tag tag-blue">P1 — Should Have</span></td></tr>
+    <tr><td>Shared Household Intelligence</td><td>100M</td><td>2</td><td>70%</td><td>5</td><td style="font-weight:600">28,000</td><td><span class="tag tag-blue">P1 — Should Have</span></td></tr>
+    <tr><td>Enhanced Onboarding Profile</td><td>15M</td><td>2</td><td>85%</td><td>2</td><td style="font-weight:600">12,750</td><td><span class="tag tag-amber">P2 — Could Have</span></td></tr>
+    <tr><td>Loyalty & Subscriber Perks</td><td>80M</td><td>1.5</td><td>65%</td><td>6</td><td style="font-weight:600">13,000</td><td><span class="tag tag-amber">P2 — Could Have</span></td></tr>
+    <tr><td>Native Social Watch</td><td>50M</td><td>1</td><td>60%</td><td>12</td><td style="font-weight:600">2,500</td><td><span class="tag tag-gray">P3 — Won't Have Now</span></td></tr>
+  </table>
+
+  <h3>MoSCoW Summary</h3>
+  <div class="two-col">
+    <div class="card">
+      <h4>Must Have (P0)</h4>
+      <ul class="swot-list"><li>AI Mood Recommendations</li><li>Intent-Based Smart Search</li></ul>
+      <h4 style="margin-top:0.75rem">Should Have (P1)</h4>
+      <ul class="swot-list"><li>Time-Aware Recs</li><li>AI Summarization</li><li>Shared Household Intelligence</li></ul>
+    </div>
+    <div class="card">
+      <h4>Could Have (P2)</h4>
+      <ul class="swot-list"><li>Enhanced Onboarding Profile</li><li>Loyalty Program</li></ul>
+      <h4 style="margin-top:0.75rem">Won't Have Now (P3)</h4>
+      <ul class="swot-list"><li>Native Social Watch (too much infra, complex moderation)</li></ul>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 12: MONETIZATION -->
+<div class="section" id="s12">
+  <h2>12 · Monetization Analysis</h2>
+
+  <h3>Current Revenue Breakdown (Estimated)</h3>
+  <div class="bar-chart-wrap">
+    <div class="bc-row"><div class="bc-label">SVOD Subscriptions</div><div class="bc-bar-bg"><div class="bc-bar-fill" style="width:88%;background:#E50914"><span class="bc-val">88%</span></div></div></div>
+    <div class="bc-row"><div class="bc-label">Ad-Supported (AVOD)</div><div class="bc-bar-bg"><div class="bc-bar-fill" style="width:9%;background:#993C1D"><span class="bc-val">9%</span></div></div></div>
+    <div class="bc-row"><div class="bc-label">Netflix Games</div><div class="bc-bar-bg"><div class="bc-bar-fill" style="width:2%;background:#4A1B0C"><span class="bc-val">2%</span></div></div></div>
+    <div class="bc-row"><div class="bc-label">Licensing / Other</div><div class="bc-bar-bg"><div class="bc-bar-fill" style="width:1%;background:#2C1408"><span class="bc-val">1%</span></div></div></div>
+  </div>
+
+  <h3>Pricing Psychology Analysis</h3>
+  <table>
+    <tr><th>Tactic</th><th>How Netflix Uses It</th><th>Effectiveness</th></tr>
+    <tr><td>Decoy Pricing</td><td>Standard plan makes Premium look reasonable; Ads tier anchors value</td><td><span class="tag tag-green">High</span></td></tr>
+    <tr><td>Loss Aversion</td><td>Cancel screen shows "you'll lose access to [X titles]"</td><td><span class="tag tag-green">High</span></td></tr>
+    <tr><td>Anchoring</td><td>Premium plan listed first in plan selector</td><td><span class="tag tag-blue">Medium</span></td></tr>
+    <tr><td>Bundling</td><td>Extra Member add-on at lower per-user cost</td><td><span class="tag tag-blue">Medium</span></td></tr>
+    <tr><td>Pain of Paying</td><td>Annual plan option reduces monthly salience</td><td><span class="tag tag-green">High</span></td></tr>
+  </table>
+
+  <h3>Monetization Improvement Opportunities</h3>
+  <div class="feature-grid">
+    <div class="card"><h3>Ad Tier Optimization</h3><p>Current ~4–5 min/hr ad load is high. Test 2 min/hr with higher CPM premium to advertisers. Better ad targeting using viewing behavior. Interactive ads (clickable on TV) as premium inventory.</p></div>
+    <div class="card"><h3>Vertical Expansion</h3><p>Netflix Games has 100+ titles but <1% engagement. Bundle gaming with ad-tier as differentiator. Explore in-game purchases or cloud gaming premium tier at $5/mo add-on.</p></div>
+    <div class="card"><h3>Live Events & Sports</h3><p>NFL Christmas games showed appetite. Sports rights acquisition (even niche: Formula E, tennis) creates must-have moments that convert AVOD users to premium. PPV one-time events possible.</p></div>
+    <div class="card"><h3>Annual Plan Push</h3><p>Annual plan reduces churn by locking commitment. Netflix under-markets annual plans. A/B test annual-first plan display with 10–15% discount = LTV gain even at lower monthly rate.</p></div>
+  </div>
+</div>
+
+<!-- SECTION 13: ROADMAP -->
+<div class="section" id="s13">
+  <h2>13 · Final Recommendations & Roadmap</h2>
+
+  <div class="roadmap">
+    <div class="rm-phase rm-q">
+      <h4>SHORT-TERM (Q1–Q2)</h4>
+      <ul class="rm-list">
+        <li>Launch Mood Filter on homepage</li>
+        <li>A/B test time-aware row ordering</li>
+        <li>Improve onboarding taste quiz (5 title picks → 12)</li>
+        <li>Add "Why Recommended" explanations to title cards</li>
+        <li>Fix autoplay audio (user-controlled default off)</li>
+        <li>Upgrade notification relevance scoring</li>
+      </ul>
+    </div>
+    <div class="rm-phase rm-h">
+      <h4>MID-TERM (Q3–Q4)</h4>
+      <ul class="rm-list">
+        <li>Launch NLP Smart Search (beta)</li>
+        <li>Deploy Shared Household detection + quick switcher</li>
+        <li>AI-generated title summaries with taste personalization</li>
+        <li>Launch Loyalty Program (12mo+ perks)</li>
+        <li>Annual plan marketing push / A/B pricing test</li>
+        <li>Reduce homepage rows to max 10 (quality > quantity)</li>
+      </ul>
+    </div>
+    <div class="rm-phase rm-y">
+      <h4>LONG-TERM (Year 2+)</h4>
+      <ul class="rm-list">
+        <li>Full semantic search rollout with voice on TV</li>
+        <li>Native Watch Together feature</li>
+        <li>Live sports / events tier</li>
+        <li>Gaming expansion with in-app monetization</li>
+        <li>AI-personalized content trailers (dynamic cut)</li>
+        <li>B2B licensing of recommendation infrastructure</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Strategic Vision (3–5 Year)</h3>
+  <div class="card" style="border-left:3px solid var(--red)">
+    <p>Netflix's long-term competitive moat must evolve from <em>content volume leadership</em> to <em>personalized entertainment intelligence</em>. The platform that best understands not just <em>what</em> you've watched but <em>who you are as a viewer in this moment</em> will win the attention economy.</p>
+    <p>Key strategic bets: (1) Become the default co-watching social layer for friend groups — making Netflix a <em>shared experience</em> not just a solo service. (2) Win the AI-entertainment race — dynamic content curation, AI-assisted discovery, eventually AI-generated short-form personalized content. (3) Expand the value perception beyond video — gaming, live, interactive — to make subscription cancellation genuinely costly.</p>
+  </div>
+</div>
+
+<!-- SECTION 14: CONCLUSION -->
+<div class="section" id="s14">
+  <h2>14 · Conclusion</h2>
+
+  <div class="two-col">
+    <div class="card">
+      <h3>Key Learnings</h3>
+      <ul class="swot-list">
+        <li>Netflix's recommendation engine is its deepest moat — but risks becoming an echo chamber without intentional diversity injection</li>
+        <li>The biggest UX problem is not playback — it's discovery. Solving "what should I watch tonight" is the highest-leverage product opportunity</li>
+        <li>Shared account dynamics create both personalization failures and, post-crackdown, a new acquisition channel</li>
+        <li>Search is severely underinvested relative to its potential impact on satisfaction and catalog utilization</li>
+        <li>Subscriber retention is increasingly an emotional/value perception challenge, not just a content quality challenge</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Strategic Opportunities Summary</h3>
+      <ul class="swot-list">
+        <li><strong>AI-powered discovery</strong> is the highest RICE-score opportunity and most defensible differentiator</li>
+        <li><strong>Intent-based search</strong> is underbuilt relative to competitive alternatives; represents quick win on user satisfaction</li>
+        <li><strong>Social watching</strong> is a long-term acquisition and retention loop that competitors haven't solved at scale</li>
+        <li><strong>Live & sports</strong> is the last content category preventing Netflix from being "the only streaming service you need"</li>
+        <li><strong>Ad-tier monetization</strong> remains significantly underdeveloped but is the primary growth engine in price-sensitive markets</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card" style="background:var(--bg2);border:none;margin-top:0.5rem">
+    <h3 style="margin-bottom:0.5rem">Final Verdict</h3>
+    <p>Netflix remains the gold standard of streaming UX and content investment, but faces genuine risk from fragmentation fatigue and an increasingly competitive landscape. Its best path forward is not more content — it's <em>smarter content delivery</em>. The platforms that reduce cognitive load while maximizing personal relevance will own the next decade of attention. Netflix has the data, the scale, and the engineering talent to win that race — if it prioritizes decisiveness over volume.</p>
+  </div>
+
+  <div style="margin-top:1.5rem;padding:1rem 1.25rem;border:0.5px solid var(--bdr);border-radius:var(--border-radius-lg);background:var(--bg)">
+    <div style="font-size:12px;color:var(--txt3);margin-bottom:0.5rem;text-transform:uppercase;letter-spacing:0.08em;font-weight:500">About this case study</div>
+    <p style="font-size:13px;margin-bottom:0">Created as a portfolio-ready product analysis. All metrics marked as estimates are based on publicly available industry research, Netflix earnings reports, and benchmark data. Proprietary Netflix internal figures are approximated from analyst estimates and public disclosures. Suitable for PM portfolio, internship applications, and product analyst interviews.</p>
+  </div>
+</div>
+
+<script>
+function show(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('visible'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('visible');
+  btn.classList.add('active');
+  btn.scrollIntoView({behavior:'smooth', block:'nearest', inline:'center'});
+}
+</script>
